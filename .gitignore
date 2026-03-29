@@ -6,3 +6,6 @@ __pycache__/
 .worktrees/
 *.jsonl
 .DS_Store
+
+.omc
+*superpowers/
