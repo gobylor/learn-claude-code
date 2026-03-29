@@ -3,7 +3,7 @@
 > 勾选 checkbox 标记已完成的课时。按架构层分组，帮助建立心智模型。
 
 ## 工具与执行层
-- [ ] S01 - Agent Loop：一个循环 + bash = 一个智能体 (84 LOC)
+- [X] S01 - Agent Loop：一个循环 + bash = 一个智能体 (84 LOC)
 - [ ] S02 - Tools：dispatch map + 路径沙箱 (~120 LOC)
 
 ## 规划与协调层
