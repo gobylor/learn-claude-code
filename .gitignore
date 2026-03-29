@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.tasks/
+.team/
+.transcripts/
+.worktrees/
+*.jsonl
+.DS_Store
