@@ -2,10 +2,10 @@
 
 ## 核心机制
 <!-- 这课引入了什么新机制？用自己的话总结 -->
-### why
+### what
 agent = llm + harness  
 
-### what
+### why
 agent 引入 agent loop 的方式实现了 llm 边思考边操作，llm 就是人的底层能力，tool call 就是人的工具使用能力
 
 ### how
@@ -22,6 +22,9 @@ flowchart TD
 
 ## 关键代码
 <!-- 最重要的代码片段及理解 -->
+
+
+## 部分代码
 
 ### ANTHROPIC_BASE_URL 代理兼容性处理 (agent.py:24-25)
 
