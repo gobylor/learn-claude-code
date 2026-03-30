@@ -2,6 +2,23 @@
 
 ## 核心机制
 <!-- 这课引入了什么新机制？用自己的话总结 -->
+### why
+agent = llm + harness  
+
+### what
+agent 引入 agent loop 的方式实现了 llm 边思考边操作，llm 就是人的底层能力，tool call 就是人的工具使用能力
+
+### how
+```mermaid
+flowchart TD
+    Start([Start]) --> LLM[LLM Call]
+    LLM --> Decision{stop_reason?}
+    Decision -->|end_turn| End([End])
+    Decision -->|tool_use| Execute[Tool Execute]
+    Execute --> Append[/Append Result/]
+    Append --> LLM
+```
+
 
 ## 关键代码
 <!-- 最重要的代码片段及理解 -->
@@ -78,19 +95,6 @@ content = [
 # ToolUseBlock.id 必须在 tool_result 中回传以匹配
 ```
 
-### Agent Loop 流程图
-
-```mermaid
-flowchart TD
-    A[用户输入] --> B["messages.create(model, system, messages, tools, max_tokens)"]
-    B --> C{stop_reason?}
-    C -->|"end_turn"| D[返回文本回复 — 循环结束]
-    C -->|"tool_use"| E[从 content 提取 ToolUseBlock]
-    E --> F[执行工具函数]
-    F --> G["收集 tool_result（回传 tool_use_id）"]
-    G --> H["追加到 messages：\n1. assistant turn（response.content）\n2. user turn（[tool_result, ...]）"]
-    H --> B
-```
 
 ## 疑问与思考
 <!-- 不理解的地方、自己的想法、改进思路 -->

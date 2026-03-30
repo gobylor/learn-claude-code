@@ -103,6 +103,5 @@ if __name__ == "__main__":
           if hasattr(block, "text"):
             print(block.text)
     else:      print(response_content)
-    # print()
 
        
