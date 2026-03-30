@@ -74,7 +74,9 @@ def agent_loop(messages: list):
     # Execute each tool call, collect results
     results = []
     for block in response.content:
-      if block.type == "tool_use":
+      if block.type == "text" and block.text.strip():
+        print(f"\033[32m{block.text}\033[0m")
+      elif block.type == "tool_use":
         print(f"\033[33m$ {block.input['command']}\033[0m")
         output = run_bash(block.input["command"])
         print(output[:200])
@@ -97,11 +99,8 @@ if __name__ == "__main__":
         break
     history.append({"role": "user", "content": query})
     agent_loop(history)
-    response_content = history[-1]["content"]
-    if isinstance(response_content, str):
-       for block in response_content:
-          if hasattr(block, "text"):
-            print(block.text)
-    else:      print(response_content)
+    for block in history[-1]["content"]:
+        if hasattr(block, "text"):
+            print(f"\033[32m{block.text}\033[0m")
 
        
