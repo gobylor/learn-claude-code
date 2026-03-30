@@ -4,7 +4,7 @@
 
 ## 工具与执行层
 - [X] S01 - Agent Loop：一个循环 + bash = 一个智能体 (84 LOC)
-- [ ] S02 - Tools：dispatch map + 路径沙箱 (~120 LOC)
+- [X] S02 - Tools：dispatch map + 路径沙箱 (~120 LOC)
 
 ## 规划与协调层
 - [ ] S03 - TodoWrite：先列步骤再执行 (~176 LOC)
